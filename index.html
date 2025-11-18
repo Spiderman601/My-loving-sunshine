@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>My Eternal Princess Sunshine</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="lock-screen" class="center-screen">
+  <div class="card">
+    <h2>Enter password to open</h2>
+    <input id="pwd" type="password" placeholder="Password" />
+    <button id="unlock">Open</button>
+    <p id="pwd-error" class="muted"></p>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+  <header class="site-header">
+    <div class="crest">☀️</div>
+    <div>
+      <h1>My Eternal Princess Sunshine</h1>
+      <p class="meta">From your Prince Suraj — 18th November 2025</p>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="memories.html">Memories</a>
+    <a href="timeline.html">Our Journey</a>
+    <a href="poems.html">Poems</a>
+    <a href="message.html">Message</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="music">
+        <audio id="bg">
+          <source src="assets/romantic-background.mp3" type="audio/mpeg" />
+        </audio>
+        <button id="play">Play Music</button>
+      </div>
+
+      <div class="letter">
+        <p><strong>My dearest Sunshine,</strong></p>
+        <p>On National Princess Day, I want to remind you: you are the brightest, warmest, most magical light in my entire world.</p>
+        <p>You’re not just my Princess—you're my sunrise, my forever glow. I love you more than all the stars combined. 💞👑</p>
+      </div>
+
+      <div class="poem-card">
+        <h3>A Poem Written Only for My Sunshine</h3>
+        <p>There’s a Princess called Sunshine who brightens the skies...</p>
+      </div>
+
+      <p class="signature">I love you endlessly, today and forever. — Suraj</p>
+    </section>
+  </main>
+
+  <div class="hearts"></div>
+  <footer class="footer">Sunshine ❤️ Suraj</footer>
+</div>
+
+<script src="assets/main.js"></script>
+
+<script>
+// Redirect to lock screen if not unlocked
+(function(){
+  try {
+    if (sessionStorage.getItem('sunshine_unlocked') !== 'true') {
+      if (!location.pathname.endsWith('index.html') && !location.pathname.endsWith('/')) {
+        location.href = 'index.html';
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
